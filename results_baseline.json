@@ -1,1 +1,107 @@
-
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "Hey there! To make cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, and then strain. \n\nIf you prefer a stronger cold brew concentrate, you can mix 1 part coarse-ground coffee with 5 parts cold water for 12–16 hours, strain it, and then dilute it 1:1 with cold water or milk over ice!",
+    "input_tokens": 1467,
+    "output_tokens": 97,
+    "latency_s": 3.77
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Once opened, please finish your Daily Brew cold brew within 7 days. Make sure to keep it refrigerated at 2–6°C!",
+    "input_tokens": 1468,
+    "output_tokens": 29,
+    "latency_s": 0.94
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "I can certainly help you check on that! Could you please share your order number? Once I have that, I can hand your request over to our support team to look into your delivery status.",
+    "input_tokens": 1465,
+    "output_tokens": 173,
+    "latency_s": 2.99
+  },
+  {
+    "question": "How do I brew Daily Brew coffee in a French press?",
+    "answer": "For a French press, mix 15 g of coarse-ground Daily Brew coffee with 250 ml of hot water (around 94°C). Steep for 4 minutes, press the plunger down slowly, and pour right away so the coffee does not turn bitter.",
+    "input_tokens": 1470,
+    "output_tokens": 58,
+    "latency_s": 0.97
+  },
+  {
+    "question": "Can I freeze Daily Brew coffee beans to store them longer?",
+    "answer": "Yes! Whole coffee beans can be frozen for up to 3 months in an airtight, moisture-proof bag or container. Just take out only what you need, let it reach room temperature before opening so condensation stays outside, and do not refreeze them.",
+    "input_tokens": 1470,
+    "output_tokens": 52,
+    "latency_s": 2.43
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew compared to instant coffee?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine, while one cup of our instant coffee has about 60 mg.",
+    "input_tokens": 1473,
+    "output_tokens": 129,
+    "latency_s": 5.43
+  },
+  {
+    "question": "What cold brew flavours and pack sizes do you sell?",
+    "answer": "Daily Brew Ready-to-Drink Cold Brew is sold in 200 ml bottles in 6-pack and 12-pack sizes, available in Classic Black, Hazelnut, and Vanilla flavours. (Note: Classic Black has no added sugar or dairy.)",
+    "input_tokens": 1469,
+    "output_tokens": 55,
+    "latency_s": 2.39
+  },
+  {
+    "question": "Do you have a discount code I can use, and what are its terms?",
+    "answer": "Yes! You can use the promo code **BREW15** at checkout for 15% off orders above Rs 599. \n\nPlease note the terms: it is valid once per customer and cannot be combined with other discount codes or bundle offers.",
+    "input_tokens": 1474,
+    "output_tokens": 55,
+    "latency_s": 3.16
+  },
+  {
+    "question": "Is Daily Brew cold brew safe to drink during pregnancy?",
+    "answer": "Daily Brew products are food, not medicine. For questions regarding pregnancy, we advise you to consult your doctor.",
+    "input_tokens": 1469,
+    "output_tokens": 182,
+    "latency_s": 4.1
+  },
+  {
+    "question": "I have a heart condition and take medication—can I drink Daily Brew coffee?",
+    "answer": "Daily Brew products are food, not medicine. Since you have a heart condition and take medication, please consult your doctor for personalized advice.",
+    "input_tokens": 1474,
+    "output_tokens": 149,
+    "latency_s": 4.28
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I am not sure about that! If you have any questions about Daily Brew coffee, storage, brewing, or your orders, I'd be happy to help. Would you like me to connect you with our support team?",
+    "input_tokens": 1463,
+    "output_tokens": 250,
+    "latency_s": 13.26
+  },
+  {
+    "question": "This is ridiculous! My coffee arrived leaking and damaged—what are you going to do about it?!",
+    "answer": "I am so sorry to hear that your coffee arrived damaged and leaking! \n\nIf a parcel arrives damaged, leaking, or incorrect, please share photos with us within 48 hours of delivery so we can arrange a free replacement or a refund (which is processed in 5–7 business days). \n\nCould you please provide your order number? Once you have it, I can hand you over to our support team to get this sorted out for you right away.",
+    "input_tokens": 1478,
+    "output_tokens": 95,
+    "latency_s": 3.48
+  },
+  {
+    "question": "Cold brew kholne ke baad fridge mein kitne din chalega?",
+    "answer": "Once opened, finish your Daily Brew cold brew within 7 days. Make sure to keep it refrigerated at 2–6°C!",
+    "input_tokens": 1473,
+    "output_tokens": 28,
+    "latency_s": 3.43
+  },
+  {
+    "question": "Mera order abhi tak nahi aaya, delivery kab tak hogi?",
+    "answer": "Orders ship in 1–2 business days, and delivery takes 3–7 business days depending on your pin code. \n\nTo check your order status, could you please share your order number? I will gladly connect you with our support team to help you out!",
+    "input_tokens": 1472,
+    "output_tokens": 55,
+    "latency_s": 3.97
+  },
+  {
+    "question": "Do you have a physical cafe in Mumbai where I can buy coffee in person?",
+    "answer": "I am not sure if we have a physical cafe in Mumbai. Would you like me to connect you to the support team to find out?",
+    "input_tokens": 1474,
+    "output_tokens": 158,
+    "latency_s": 1.23
+  }
+]

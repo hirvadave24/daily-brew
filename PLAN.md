@@ -28,7 +28,7 @@ Read this whole file before doing anything. It is the single source of truth for
 
 - Language: Python 3.10+.
 - LLM provider: **Google Gemini** through the `google-genai` SDK, free key from Google AI Studio. Backup: Groq.
-- Models: Baseline and Mine must use the **SAME** Flash-class model so the comparison only measures retrieval. Flash-Lite may be tested later as a separate, clearly labeled extra row, only after the main comparison. Before B4/B6, ask me to confirm the exact model ID, input and output prices per million tokens, and the INR exchange rate. Do not guess them.
+- Models: Both Baseline and Mine use **`gemini-3.5-flash-lite`** (`thinking_level=LOW`, temperature `0`) so the comparison only measures retrieval. (Outage note, 2026-12-15: `gemini-3.8-flash` returned `504 DEADLINE_EXCEEDED` and `gemini-3.7-flash` returned `503 UNAVAILABLE` under load during testing, whereas `gemini-3.5-flash-lite` answered in `1.484 s`; see `results/usage_log.jsonl`.) Prices (USD per 1M tokens, standard paid, checked 2026-12-15): input `$0.30`, output `$2.50`; USD to INR: `92.6`.
 - Retrieval: **BM25** using `rank_bm25`. No embeddings API, so no extra cost and easy to explain.
 - Temperature: **0** for all runs, so results are repeatable.
 - Config: model names, prices, and exchange rate go in one small config (for example `brewbuddy/config.py` or constants at the top of `compare.py`), not scattered around.

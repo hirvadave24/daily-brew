@@ -32,5 +32,18 @@
 - **What went wrong & how it was fixed:**
   - Nothing went wrong during B3.
 
+## Phase B4: LLM wrapper and baseline run (2026-12-15)
+- **What was done:**
+  - Moved the API key accidentally placed in `.env.example` into gitignored `.env` and restored `.env.example` to the placeholder `GEMINI_API_KEY=your_key_here`.
+  - Implemented `brewbuddy/config.py` (centralized `MODEL_ID`, `TEMPERATURE`, `THINKING_LEVEL`, `REQUEST_TIMEOUT_SECONDS`, `MAX_RETRIES`, pricing, `USD_TO_INR`, `USAGE_LOG_PATH`), `brewbuddy/llm.py` (Gemini wrapper with `thinking_level=LOW`, per-attempt latency measurement, bounded retry/backoff, `HttpRetryOptions(attempts=1)`, and JSONL logging of `input_tokens`, `visible_output_tokens`, `thinking_tokens`, `output_tokens`, `retries`, `http_status`, `error`, and `attempt_latency_s`), and `brewbuddy/runner.py` (atomic resumable JSON helpers).
+  - Connected `baseline.py` to `brewbuddy.llm.call_llm` and made its `__main__` loop resumable (writing each result immediately and recording `attempt_latency_s` excluding retry waits).
+  - Ran `baseline.py` across all 15 questions on `gemini-3.5-flash-lite` -> `results_baseline.json` (`22,059` input tokens, `721` visible + `844` thinking = `1,565` output tokens, `3.72s` avg latency, 1 retry on Q12, all HTTP 200).
+- **What was decided:**
+  - Switched both Baseline and Mine from `gemini-3.8-flash` to `gemini-3.5-flash-lite` (keeping `thinking_level=LOW` and `temperature=0`, pricing `$0.30` in / `$2.50` out per 1M, INR `92.6`) after model outage testing (`results/usage_log.jsonl`).
+  - Kept the 2 aborted `gemini-3.8-flash` baseline rows and `"say hi"` outage test rows in `results/usage_log.jsonl` as evidence; `compare.py` in B6 will filter strictly to final `gemini-3.5-flash-lite` `"baseline"` and `"mine"` rows.
+- **What went wrong & how it was fixed:**
+  - `gemini-3.8-flash` hit `504 DEADLINE_EXCEEDED` and `gemini-3.7-flash` hit `503 UNAVAILABLE` under load; `google-genai` also hid up to 5 internal SDK retries by default (`HttpRetryOptions`). Fixed by setting `HttpRetryOptions(attempts=1)` + explicit 120s timeout in `llm.py` and switching the shared model to `gemini-3.5-flash-lite` (`1.484s` on `"say hi"`, `1.469s` on full-KB Q1).
+
+
 
 

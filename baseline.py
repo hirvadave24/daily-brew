@@ -4,7 +4,7 @@ import glob, time, json
 def load_kb():
     text = ""
     for path in sorted(glob.glob("kb/*"))    :
-        text += open(path, encoding="utf-8").read() + "\      n"
+        text += open(path, encoding="utf-8").read() + "\n"
     return text
 
 
@@ -18,11 +18,8 @@ KNOWLEDGE BASE:
 """
 
 
-def call_llm(system, user):
- """Plug in your provider here (Claude, OpenAI, Gemini, Groq...).
- Must return: (answer_text, input_tokens, output_tokens).
- Most provider responses include token usage; use those numbers."""
- raise NotImplementedError
+from brewbuddy.llm import call_llm, get_last_call_meta
+from brewbuddy.runner import load_results, save_results
 
 
 def answer(question):
@@ -34,11 +31,25 @@ def answer(question):
     "latency_s": round(time.time() - start, 2)} 
 
 if __name__ == "__main__":
- questions = [q.strip() for q in open("eval/questions.txt", encoding="utf-8")
+    questions = [
+        q.strip()
+        for q in open("eval/questions.txt", encoding="utf-8")
+        if q.strip()
+    ]
+    results = load_results("results_baseline.json")
+    done = {row["question"] for row in results}
 
+    for idx, q in enumerate(questions, start=1):
+        if q in done:
+            print(f"[{idx}/{len(questions)}] skipping (already done): {q[:50]}")
+            continue
+        row = answer(q)
+        meta = get_last_call_meta()
+        if meta is not None:
+            # Exclude retry backoff waits from recorded latency.
+            row["latency_s"] = round(meta["attempt_latency_s"], 2)
+        results.append(row)
+        save_results("results_baseline.json", results)
+        print(f"[{idx}/{len(questions)}] saved ({row['latency_s']}s)")
 
-if q.strip()]
- results = [answer(q) for q in questions]
- json.dump(results, open("results_baseline.json", "w"), indent=2,
-ensure_ascii=False)
- print("done:", len(results), "questions")
+    print("done:", len(results), "questions")
