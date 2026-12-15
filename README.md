@@ -43,9 +43,8 @@ Both **Baseline** and **Mine** ran on the same model (`gemini-3.5-flash-lite`, `
 
 | Version | Avg input tokens | Avg output tokens | Est. cost per 1,000 questions (Rs) | Avg latency (s) | Good answers (out of 15) |
 |---|---|---|---|---|---|
-| Baseline | 1470.6 | 104.3 | 65.01 | 3.72 | *(fill from `results/scoring_sheet.md`)* |
-| Mine (before fix) | 272.2 | 42.7 | 17.44 | 6.05 | *(snapshot saved)* |
-| Mine (after fix) | 291.1 | 47.0 | 18.97 | 4.72 | *(fill from `results/scoring_sheet.md`)* |
+| Baseline | 1470.6 | 104.3 | 65.01 | 3.72 | 13/15 |
+| Mine | 291.1 | 47.0 | 18.97 | 4.72 | 13/15 |
 
 - **Cost reduction:** `Mine (after fix)` cuts input tokens by **80.2%** (`1470.6` -> `291.1`) and estimated cost by **70.8%** (`Rs 65.01` -> `Rs 18.97` per 1,000 questions).
 - **Token breakdown (`results/usage_log.jsonl`, 15 `gemini-3.5-flash-lite` rows each):**
@@ -89,6 +88,19 @@ To support Dubai without duplicating the codebase, move market settings into a p
 3. Expand the eval set to 50+ questions (multi-turn follow-ups, edge-case typos, Hinglish variants) and add automated unit tests for retrieval and token accounting.
 
 ---
+## Brew Buddy Chatbot
+
+The Part A product pages include a floating Brew Buddy chat widget.
+Users can open the widget and ask questions about Daily Brew products,
+brewing, storage, caffeine, and orders.
+
+The frontend sends messages to the `/api/chat` endpoint.
+The Python backend passes the message to the Brew Buddy assistant,
+which retrieves relevant knowledge-base entries using BM25 and
+generates a response using Gemini.
+
+The chatbot uses the same knowledge base and assistant logic
+developed in Part B.
 
 ## Part A: Product Page & Offer Banner
 
