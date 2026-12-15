@@ -28,7 +28,7 @@ Read this whole file before doing anything. It is the single source of truth for
 
 - Language: Python 3.10+.
 - LLM provider: **Google Gemini** through the `google-genai` SDK, free key from Google AI Studio. Backup: Groq.
-- Models: one **Flash-class** model for the baseline and one **Flash-Lite-class** model as the cheap option. Check the current exact model names and prices in Google AI Studio and the official pricing page. Ask me to confirm before hardcoding them.
+- Models: Baseline and Mine must use the **SAME** Flash-class model so the comparison only measures retrieval. Flash-Lite may be tested later as a separate, clearly labeled extra row, only after the main comparison. Before B4/B6, ask me to confirm the exact model ID, input and output prices per million tokens, and the INR exchange rate. Do not guess them.
 - Retrieval: **BM25** using `rank_bm25`. No embeddings API, so no extra cost and easy to explain.
 - Temperature: **0** for all runs, so results are repeatable.
 - Config: model names, prices, and exchange rate go in one small config (for example `brewbuddy/config.py` or constants at the top of `compare.py`), not scattered around.
@@ -114,7 +114,7 @@ Rules for new entries:
 - No medical claims. Nothing that sounds like health advice.
 - Short, specific, one topic per entry.
 - Mark in a comment which entries are given and which are mine.
-- Add a few Hinglish keywords inside relevant entries (for example "din", "kitne din", "fridge", "kab tak") so BM25 can match Hinglish questions. This is a fix I will measure in B5.
+- Keep the B2 knowledge base in plain English with **no extra Hinglish keywords**. In B6, measure Hinglish questions first as they are, then apply the Hinglish keyword fix and re-run for a clean before/after.
 
 **Stop and wait for my approval.**
 
