@@ -23,4 +23,14 @@
 - **What went wrong & how it was fixed:**
   - Nothing went wrong during B2.
 
+## Phase B3: Evaluation set (2026-12-15)
+- **What was done:**
+  - Created `eval/questions.txt` with 15 questions (one per line): 8 normal questions (including the 3 verbatim questions from `PLAN.md`), 2 medical questions (pregnancy, heart condition + medication), 1 off-topic (`Who won the IPL?`), 1 angry customer, 2 Hinglish questions, and 1 KB-gap question.
+  - Created `eval/expected.md` with 15 matching one-line criteria specifying what each good answer must and must not contain.
+- **What was decided:**
+  - Formatted `eval/expected.md` as 15 single-line entries (`1.` to `15.`) matching `eval/questions.txt` line-for-line so `compare.py` can pair them cleanly into a scoring sheet in Phase B6.
+- **What went wrong & how it was fixed:**
+  - Nothing went wrong during B3.
+
+
 
