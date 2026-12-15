@@ -65,6 +65,15 @@
 - **What went wrong & how it was fixed:**
   - Before the fix, Q13 (Hinglish storage) missed `kb-001` and Q5 (`freeze` vs `frozen`) missed `kb-011`. Fixed by adding Hinglish keywords to `kb-001`..`kb-005` and `"freeze"` to `kb-011`; both now rank #1 in BM25 and answer accurately. Note: Q7 still omits the "no added sugar or dairy" detail in Mine's answer—flagged for honest manual scoring.
 
+## Phase B7: Dubai bonus paragraph (2026-12-15)
+- **What was done:**
+  - Wrote the `<150`-word multi-country (Dubai/`AE`) expansion paragraph in `README.md` covering per-country config (`AED` currency, delivery times, offers, `en`/`ar`), `global` vs country-tagged KB entries, country-filtered BM25 retrieval, config-driven prompt language/currency, and Arabic model handling + eval test questions.
+- **What was decided:**
+  - Placed the Dubai section directly in `README.md` (to be integrated with the full Part B documentation in Phase B8) rather than creating an unrequested file outside `PLAN.md` Section 3.
+- **What went wrong & how it was fixed:**
+  - Nothing went wrong during B7.
+
+
 
 
 
