@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | Daily Brew</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="detail">
+  <div id="offer-banner" class="offer-banner" role="region" aria-label="Current offer" hidden>
+    <div class="container offer-inner">
+      <span id="offer-text"></span>
+      <span id="offer-code" class="offer-code" hidden></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">☕</span>
+        <span>Daily Brew</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link active" href="index.html#collection">Products</a>
+        <button id="bag-toggle" class="bag-btn" type="button" aria-label="Open shopping bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 7h12l-1 13H7L6 7z"/>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span id="bag-count" class="bag-count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container detail-main">
+    <a class="back-link" href="index.html#collection">← Back to Products</a>
+    <p id="status-message" class="status-message" role="status"></p>
+
+    <article id="product-view" class="product-view" hidden>
+      <section class="detail-hero">
+        <div class="detail-media">
+          <img id="product-image" src="" alt="">
+        </div>
+        <div class="detail-info">
+          <p id="product-pack" class="pack-info"></p>
+          <h1 id="product-name"></h1>
+          <p id="product-tagline" class="tagline"></p>
+
+          <div class="price-row">
+            <span id="product-price" class="price"></span>
+            <span id="product-mrp" class="mrp"></span>
+            <span id="product-discount" class="discount-badge" hidden></span>
+          </div>
+
+          <div class="purchase-row">
+            <div class="qty-control" aria-label="Quantity">
+              <button id="qty-minus" class="qty-btn" type="button" aria-label="Decrease quantity">−</button>
+              <span id="qty-value" class="qty-value">1</span>
+              <button id="qty-plus" class="qty-btn" type="button" aria-label="Increase quantity">+</button>
+            </div>
+            <button id="add-to-cart" class="btn btn-primary" type="button">Add to Bag</button>
+          </div>
+          <p id="cart-feedback" class="cart-feedback" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Why You Will Love It</h2>
+        <ul id="benefits-list" class="benefits-grid"></ul>
+      </section>
+
+      <section class="section two-col">
+        <div class="card">
+          <h2>Ingredients</h2>
+          <p id="product-ingredients"></p>
+        </div>
+        <div class="card">
+          <h2>Serving Instructions</h2>
+          <ol id="serve-list" class="serve-list"></ol>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Frequently Asked Questions</h2>
+        <div id="faq-list" class="faq-list"></div>
+      </section>
+
+      <section class="section">
+        <div class="reviews-header">
+          <h2>Customer Reviews</h2>
+          <p id="reviews-summary" class="reviews-summary"></p>
+        </div>
+        <div id="reviews-list" class="reviews-grid"></div>
+      </section>
+    </article>
+  </main>
+
+  <aside id="bag-drawer" class="bag-drawer" aria-label="Shopping bag" hidden>
+    <div class="bag-backdrop" id="bag-backdrop"></div>
+    <div class="bag-panel" role="dialog" aria-modal="true" aria-labelledby="bag-title">
+      <div class="bag-header">
+        <h2 id="bag-title">Your Bag</h2>
+        <button id="bag-close" class="icon-btn" type="button" aria-label="Close bag">✕</button>
+      </div>
+      <div id="bag-items" class="bag-items"></div>
+      <div class="bag-footer">
+        <div class="bag-total-row">
+          <span>Subtotal</span>
+          <strong id="bag-subtotal">₹0</strong>
+        </div>
+        <p class="bag-note">Free shipping on orders above ₹599 with code BREW15.</p>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,5 +1,4 @@
-const DEFAULT_PRODUCT = "cold-brew-classic";
-const KNOWN_PRODUCTS = new Set(["cold-brew-classic", "cold-brew-hazelnut"]);
+const BAG_STORAGE_KEY = "daily_brew_bag_v1";
 
 function parseIsoDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value.trim())) {
@@ -56,8 +55,7 @@ async function initOfferBanner() {
       return;
     }
     const offer = await response.json();
-    const todayStr = getEffectiveToday();
-    if (!isOfferActive(offer, todayStr)) {
+    if (!isOfferActive(offer, getEffectiveToday())) {
       banner.hidden = true;
       return;
     }
@@ -68,15 +66,8 @@ async function initOfferBanner() {
     }
     banner.hidden = false;
   } catch {
-    // Missing or malformed offer config leaves the banner hidden without crashing.
     banner.hidden = true;
   }
-}
-
-function getRequestedProductSlug() {
-  const params = new URLSearchParams(window.location.search);
-  const slug = (params.get("product") || DEFAULT_PRODUCT).trim();
-  return KNOWN_PRODUCTS.has(slug) ? slug : null;
 }
 
 function calculateDiscountPercent(price, mrp) {
@@ -86,16 +77,221 @@ function calculateDiscountPercent(price, mrp) {
   return Math.round(((mrp - price) / mrp) * 100);
 }
 
-function highlightActiveNav(slug) {
-  const navMap = {
-    "cold-brew-classic": document.getElementById("nav-classic"),
-    "cold-brew-hazelnut": document.getElementById("nav-hazelnut"),
-  };
-  Object.entries(navMap).forEach(([key, link]) => {
-    if (link) {
-      link.classList.toggle("active", key === slug);
-    }
+function loadBag() {
+  try {
+    const raw = localStorage.getItem(BAG_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveBag(bag) {
+  localStorage.setItem(BAG_STORAGE_KEY, JSON.stringify(bag));
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  if (!toast) {
+    return;
+  }
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => {
+    toast.hidden = true;
+  }, 2400);
+}
+
+function renderBagUI() {
+  const bag = loadBag();
+  const countEl = document.getElementById("bag-count");
+  const itemsEl = document.getElementById("bag-items");
+  const subtotalEl = document.getElementById("bag-subtotal");
+
+  const totalQty = bag.reduce((sum, item) => sum + item.qty, 0);
+  const subtotal = bag.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+  if (countEl) {
+    countEl.textContent = String(totalQty);
+  }
+  if (subtotalEl) {
+    subtotalEl.textContent = `₹${subtotal}`;
+  }
+  if (!itemsEl) {
+    return;
+  }
+
+  itemsEl.innerHTML = "";
+  if (bag.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "status-message";
+    empty.textContent = "Your bag is empty. Add a cold brew pack to get started.";
+    itemsEl.appendChild(empty);
+    return;
+  }
+
+  bag.forEach((item) => {
+    const row = document.createElement("div");
+    row.className = "bag-item";
+
+    const info = document.createElement("div");
+    const title = document.createElement("div");
+    title.className = "bag-item-title";
+    title.textContent = item.name;
+
+    const meta = document.createElement("div");
+    meta.className = "bag-item-meta";
+    meta.textContent = `Qty ${item.qty} × ₹${item.price}`;
+
+    info.append(title, meta);
+
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.className = "bag-remove";
+    removeBtn.textContent = "Remove";
+    removeBtn.addEventListener("click", () => {
+      const updated = loadBag().filter((x) => x.slug !== item.slug);
+      saveBag(updated);
+      renderBagUI();
+    });
+
+    row.append(info, removeBtn);
+    itemsEl.appendChild(row);
   });
+}
+
+function addToBag(product, qty = 1) {
+  const bag = loadBag();
+  const existing = bag.find((item) => item.slug === product.slug);
+  if (existing) {
+    existing.qty += qty;
+  } else {
+    bag.push({
+      slug: product.slug,
+      name: product.name,
+      price: product.price,
+      qty,
+    });
+  }
+  saveBag(bag);
+  renderBagUI();
+  showToast(`Added ${qty} × ${product.name} to bag`);
+}
+
+function initBagDrawer() {
+  const drawer = document.getElementById("bag-drawer");
+  const toggleBtn = document.getElementById("bag-toggle");
+  const closeBtn = document.getElementById("bag-close");
+  const backdrop = document.getElementById("bag-backdrop");
+  if (!drawer || !toggleBtn) {
+    return;
+  }
+
+  const openDrawer = () => {
+    renderBagUI();
+    drawer.hidden = false;
+  };
+  const closeDrawer = () => {
+    drawer.hidden = true;
+  };
+
+  toggleBtn.addEventListener("click", openDrawer);
+  if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+  if (backdrop) backdrop.addEventListener("click", closeDrawer);
+  renderBagUI();
+}
+
+function createProductCard(product) {
+  const card = document.createElement("article");
+  card.className = "product-card";
+
+  const detailUrl = `product.html?product=${encodeURIComponent(product.slug)}`;
+
+  const mediaLink = document.createElement("a");
+  mediaLink.className = "card-media-link";
+  mediaLink.href = detailUrl;
+  const img = document.createElement("img");
+  img.src = product.image;
+  img.alt = product.imageAlt;
+  mediaLink.appendChild(img);
+
+  const titleLink = document.createElement("a");
+  titleLink.className = "card-title-link";
+  titleLink.href = detailUrl;
+  const title = document.createElement("h3");
+  title.textContent = product.name;
+  titleLink.appendChild(title);
+
+  const desc = document.createElement("p");
+  desc.className = "card-desc";
+  desc.textContent = product.tagline;
+
+  const priceRow = document.createElement("div");
+  priceRow.className = "price-row";
+  const price = document.createElement("span");
+  price.className = "price";
+  price.textContent = `₹${product.price}`;
+  priceRow.appendChild(price);
+
+  const discount = calculateDiscountPercent(product.price, product.mrp);
+  if (discount > 0) {
+    const mrp = document.createElement("span");
+    mrp.className = "mrp";
+    mrp.textContent = `₹${product.mrp}`;
+    const badge = document.createElement("span");
+    badge.className = "discount-badge";
+    badge.textContent = `${discount}% OFF`;
+    priceRow.append(mrp, badge);
+  }
+
+  const actions = document.createElement("div");
+  actions.className = "card-actions";
+
+  const viewBtn = document.createElement("a");
+  viewBtn.className = "btn btn-secondary";
+  viewBtn.href = detailUrl;
+  viewBtn.textContent = "View Details";
+
+  const addBtn = document.createElement("button");
+  addBtn.type = "button";
+  addBtn.className = "btn btn-primary";
+  addBtn.textContent = "Add to Bag";
+  addBtn.addEventListener("click", () => addToBag(product, 1));
+
+  actions.append(viewBtn, addBtn);
+  card.append(mediaLink, titleLink, desc, priceRow, actions);
+  return card;
+}
+
+async function initHomePage() {
+  const statusEl = document.getElementById("catalogue-status");
+  const gridEl = document.getElementById("product-grid");
+  if (!gridEl) {
+    return;
+  }
+
+  statusEl.textContent = "Loading collection...";
+  try {
+    const indexRes = await fetch("products/index.json");
+    if (!indexRes.ok) {
+      throw new Error(`HTTP ${indexRes.status}`);
+    }
+    const slugs = await indexRes.json();
+    const products = await Promise.all(
+      slugs.map(async (slug) => {
+        const res = await fetch(`products/${slug}.json`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+    );
+
+    statusEl.textContent = "";
+    gridEl.innerHTML = "";
+    products.forEach((product) => gridEl.appendChild(createProductCard(product)));
+  } catch (err) {
+    statusEl.textContent = `Could not load products (${err.message}).`;
+  }
 }
 
 function renderBenefits(benefits) {
@@ -104,13 +300,10 @@ function renderBenefits(benefits) {
   benefits.forEach((benefit) => {
     const item = document.createElement("li");
     item.className = "benefit-card";
-
     const title = document.createElement("h3");
     title.textContent = benefit.title;
-
     const detail = document.createElement("p");
     detail.textContent = benefit.detail;
-
     item.append(title, detail);
     list.appendChild(item);
   });
@@ -139,14 +332,12 @@ function renderFaqAccordion(faqs) {
     button.className = "faq-trigger";
     button.setAttribute("aria-expanded", "false");
 
-    const questionSpan = document.createElement("span");
-    questionSpan.textContent = faq.question;
-
+    const qSpan = document.createElement("span");
+    qSpan.textContent = faq.question;
     const iconSpan = document.createElement("span");
     iconSpan.textContent = "+";
     iconSpan.setAttribute("aria-hidden", "true");
-
-    button.append(questionSpan, iconSpan);
+    button.append(qSpan, iconSpan);
 
     const answer = document.createElement("div");
     answer.className = "faq-answer";
@@ -168,36 +359,29 @@ function renderFaqAccordion(faqs) {
 }
 
 function renderReviews(reviews) {
-  const summary = document.getElementById("reviews-summary");
-  summary.textContent = `${reviews.rating} / 5 (${reviews.count} reviews)`;
-
+  document.getElementById("reviews-summary").textContent =
+    `${reviews.rating} / 5 (${reviews.count} reviews)`;
   const container = document.getElementById("reviews-list");
   container.innerHTML = "";
   reviews.items.forEach((review) => {
     const card = document.createElement("div");
     card.className = "review-card";
-
     const meta = document.createElement("div");
     meta.className = "review-meta";
-
     const author = document.createElement("span");
     author.textContent = review.author;
-
     const stars = document.createElement("span");
     stars.textContent = `${"★".repeat(review.rating)}${"☆".repeat(5 - review.rating)}`;
-
     const comment = document.createElement("p");
     comment.textContent = review.comment;
-
     meta.append(author, stars);
     card.append(meta, comment);
     container.appendChild(card);
   });
 }
 
-function renderProduct(product) {
+function renderProductDetail(product) {
   document.title = `${product.name} | Daily Brew`;
-
   const img = document.getElementById("product-image");
   img.src = product.image;
   img.alt = product.imageAlt;
@@ -205,16 +389,13 @@ function renderProduct(product) {
   document.getElementById("product-pack").textContent = product.packInfo;
   document.getElementById("product-name").textContent = product.name;
   document.getElementById("product-tagline").textContent = product.tagline;
-
-  const currency = product.currency || "Rs";
-  document.getElementById("product-price").textContent = `${currency} ${product.price}`;
+  document.getElementById("product-price").textContent = `₹${product.price}`;
 
   const mrpEl = document.getElementById("product-mrp");
   const discountEl = document.getElementById("product-discount");
   const discount = calculateDiscountPercent(product.price, product.mrp);
-
   if (discount > 0) {
-    mrpEl.textContent = `${currency} ${product.mrp}`;
+    mrpEl.textContent = `₹${product.mrp}`;
     mrpEl.hidden = false;
     discountEl.textContent = `${discount}% OFF`;
     discountEl.hidden = false;
@@ -229,41 +410,59 @@ function renderProduct(product) {
   renderFaqAccordion(product.faqs);
   renderReviews(product.reviews);
 
-  const addButton = document.getElementById("add-to-cart");
-  const feedback = document.getElementById("cart-feedback");
-  addButton.onclick = () => {
-    feedback.textContent = `Added "${product.name}" to your bag.`;
+  let qty = 1;
+  const qtyEl = document.getElementById("qty-value");
+  const minusBtn = document.getElementById("qty-minus");
+  const plusBtn = document.getElementById("qty-plus");
+  const addBtn = document.getElementById("add-to-cart");
+  const feedbackEl = document.getElementById("cart-feedback");
+
+  minusBtn.onclick = () => {
+    if (qty > 1) {
+      qty -= 1;
+      qtyEl.textContent = String(qty);
+    }
+  };
+  plusBtn.onclick = () => {
+    qty += 1;
+    qtyEl.textContent = String(qty);
+  };
+  addBtn.onclick = () => {
+    addToBag(product, qty);
+    feedbackEl.textContent = `Added ${qty} × "${product.name}" to your bag.`;
   };
 
   document.getElementById("status-message").textContent = "";
   document.getElementById("product-view").hidden = false;
 }
 
-async function initProductPage() {
+async function initDetailPage() {
   const statusEl = document.getElementById("status-message");
-  const slug = getRequestedProductSlug();
+  const params = new URLSearchParams(window.location.search);
+  const slug = (params.get("product") || "cold-brew-classic").trim();
 
-  if (!slug) {
-    statusEl.innerHTML =
-      'Product not found. <a href="?product=cold-brew-classic">View Classic Cold Brew</a>.';
-    return;
-  }
-
-  highlightActiveNav(slug);
   statusEl.textContent = "Loading product details...";
-
   try {
-    const response = await fetch(`products/${slug}.json`);
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
+    const indexRes = await fetch("products/index.json");
+    const validSlugs = indexRes.ok ? await indexRes.json() : [];
+    if (!validSlugs.includes(slug)) {
+      statusEl.innerHTML =
+        'Product not found. <a href="index.html#collection">Back to Products</a>.';
+      return;
     }
-    const product = await response.json();
-    renderProduct(product);
+    const res = await fetch(`products/${slug}.json`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const product = await res.json();
+    renderProductDetail(product);
   } catch (err) {
-    statusEl.textContent = `Could not load product data (${err.message}).`;
+    statusEl.textContent = `Could not load product (${err.message}).`;
   }
 }
 
 initOfferBanner();
-initProductPage();
-
+initBagDrawer();
+if (document.body.dataset.page === "home") {
+  initHomePage();
+} else if (document.body.dataset.page === "detail") {
+  initDetailPage();
+}

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daily Brew</title>
+  <title>Daily Brew — Slow-Steeped Cold Brew Coffee</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="home">
   <div id="offer-banner" class="offer-banner" role="region" aria-label="Current offer" hidden>
     <div class="container offer-inner">
       <span id="offer-text"></span>
@@ -16,70 +16,75 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="?product=cold-brew-classic">Daily Brew</a>
-      <nav class="product-nav" aria-label="Products">
-        <a id="nav-classic" href="?product=cold-brew-classic">Classic</a>
-        <a id="nav-hazelnut" href="?product=cold-brew-hazelnut">Hazelnut</a>
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">☕</span>
+        <span>Daily Brew</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a class="nav-link active" href="index.html">Home</a>
+        <a class="nav-link" href="#collection">Products</a>
+        <button id="bag-toggle" class="bag-btn" type="button" aria-label="Open shopping bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 7h12l-1 13H7L6 7z"/>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span id="bag-count" class="bag-count">0</span>
+        </button>
       </nav>
     </div>
   </header>
 
-  <main id="app" class="container">
-    <p id="status-message" class="status-message" role="status"></p>
-
-    <article id="product-view" class="product-view" hidden>
-      <section class="hero">
-        <div class="hero-media">
-          <img id="product-image" src="" alt="">
-        </div>
-        <div class="hero-info">
-          <p id="product-pack" class="pack-info"></p>
-          <h1 id="product-name"></h1>
-          <p id="product-tagline" class="tagline"></p>
-
-          <div class="price-row">
-            <span id="product-price" class="price"></span>
-            <span id="product-mrp" class="mrp"></span>
-            <span id="product-discount" class="discount-badge" hidden></span>
+  <main>
+    <section class="brand-hero">
+      <div class="container brand-hero-inner">
+        <div class="brand-hero-copy">
+          <p class="eyebrow">100% Arabica • 12–16 Hour Cold Steep</p>
+          <h1>Cafe-grade cold brew, ready in your fridge.</h1>
+          <p class="hero-sub">
+            Smooth, low-acid cold brew crafted from coarse-ground Arabica beans.
+            Zero shortcuts—just chill, pour over ice, and sip.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#collection">Explore Our Collection</a>
           </div>
-
-          <button id="add-to-cart" class="cta-btn" type="button">Add to Bag</button>
-          <p id="cart-feedback" class="cart-feedback" aria-live="polite"></p>
         </div>
-      </section>
-
-      <section class="section">
-        <h2>Why You Will Love It</h2>
-        <ul id="benefits-list" class="benefits-grid"></ul>
-      </section>
-
-      <section class="section two-col">
-        <div class="card">
-          <h2>Ingredients</h2>
-          <p id="product-ingredients"></p>
+        <div class="brand-hero-visual" aria-hidden="true">
+          <img src="assets/classic.svg" alt="" class="hero-bottle hero-bottle-back">
+          <img src="assets/hazelnut.svg" alt="" class="hero-bottle hero-bottle-front">
         </div>
-        <div class="card">
-          <h2>How to Serve</h2>
-          <ol id="serve-list" class="serve-list"></ol>
-        </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section">
-        <h2>Frequently Asked Questions</h2>
-        <div id="faq-list" class="faq-list"></div>
-      </section>
-
-      <section class="section">
-        <div class="reviews-header">
-          <h2>Customer Reviews</h2>
-          <p id="reviews-summary" class="reviews-summary"></p>
-        </div>
-        <div id="reviews-list" class="reviews-grid"></div>
-      </section>
-    </article>
+    <section id="collection" class="section container">
+      <div class="section-head">
+        <h2>Explore Our Collection</h2>
+        <p class="section-sub">Small-batch 200 ml bottles, brewed cold for a clean finish.</p>
+      </div>
+      <p id="catalogue-status" class="status-message" role="status"></p>
+      <div id="product-grid" class="product-grid"></div>
+    </section>
   </main>
+
+  <aside id="bag-drawer" class="bag-drawer" aria-label="Shopping bag" hidden>
+    <div class="bag-backdrop" id="bag-backdrop"></div>
+    <div class="bag-panel" role="dialog" aria-modal="true" aria-labelledby="bag-title">
+      <div class="bag-header">
+        <h2 id="bag-title">Your Bag</h2>
+        <button id="bag-close" class="icon-btn" type="button" aria-label="Close bag">✕</button>
+      </div>
+      <div id="bag-items" class="bag-items"></div>
+      <div class="bag-footer">
+        <div class="bag-total-row">
+          <span>Subtotal</span>
+          <strong id="bag-subtotal">₹0</strong>
+        </div>
+        <p class="bag-note">Free shipping on orders above ₹599 with code BREW15.</p>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="app.js"></script>
 </body>
 </html>
-
