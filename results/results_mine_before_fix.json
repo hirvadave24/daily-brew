@@ -1,0 +1,182 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "For cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, steep in the fridge for 12–16 hours, then strain.",
+    "input_tokens": 248,
+    "output_tokens": 37,
+    "latency_s": 9.05,
+    "retrieved_ids": [
+      "kb-002",
+      "kb-001",
+      "kb-011"
+    ]
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Once opened, Daily Brew cold brew should be finished within 7 days (and kept refrigerated at 2–6°C).",
+    "input_tokens": 281,
+    "output_tokens": 26,
+    "latency_s": 5.85,
+    "retrieved_ids": [
+      "kb-007",
+      "kb-001",
+      "kb-019"
+    ]
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "I'm sorry to hear that your order hasn't arrived yet! \n\nOrders ship in 1–2 business days, and delivery takes 3–7 business days depending on your pin code. A tracking link is also sent by email and SMS after dispatch. \n\nIf your tracking has not updated or you'd like to check your order status, could you please share your order number? I would be happy to hand you over to our support team to look into this for you!",
+    "input_tokens": 285,
+    "output_tokens": 101,
+    "latency_s": 6.45,
+    "retrieved_ids": [
+      "kb-004",
+      "kb-019",
+      "kb-018"
+    ]
+  },
+  {
+    "question": "How do I brew Daily Brew coffee in a French press?",
+    "answer": "For French press, mix 15 g of coarse-ground Daily Brew coffee with 250 ml of hot water (around 94°C). Steep for 4 minutes, press the plunger down slowly, and pour right away so the coffee does not turn bitter.",
+    "input_tokens": 315,
+    "output_tokens": 57,
+    "latency_s": 1.91,
+    "retrieved_ids": [
+      "kb-007",
+      "kb-015",
+      "kb-006"
+    ]
+  },
+  {
+    "question": "Can I freeze Daily Brew coffee beans to store them longer?",
+    "answer": "I am not sure about freezing coffee beans. Would you like me to connect you to the support team?",
+    "input_tokens": 248,
+    "output_tokens": 21,
+    "latency_s": 1.17,
+    "retrieved_ids": [
+      "kb-016",
+      "kb-001",
+      "kb-010"
+    ]
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew compared to instant coffee?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine, while one cup of our instant coffee has about 60 mg.",
+    "input_tokens": 249,
+    "output_tokens": 36,
+    "latency_s": 1.16,
+    "retrieved_ids": [
+      "kb-005",
+      "kb-012",
+      "kb-014"
+    ]
+  },
+  {
+    "question": "What cold brew flavours and pack sizes do you sell?",
+    "answer": "Daily Brew Ready-to-Drink Cold Brew is sold in 6-pack and 12-pack sizes in Classic Black, Hazelnut, and Vanilla flavours.",
+    "input_tokens": 254,
+    "output_tokens": 34,
+    "latency_s": 18.7,
+    "retrieved_ids": [
+      "kb-014",
+      "kb-011",
+      "kb-016"
+    ]
+  },
+  {
+    "question": "Do you have a discount code I can use, and what are its terms?",
+    "answer": "Yes! You can use promo code **BREW15** at checkout for 15% off orders above Rs 599. \n\nHere are the terms:\n* It is valid once per customer.\n* It cannot be combined with other discount codes or bundle offers.",
+    "input_tokens": 255,
+    "output_tokens": 59,
+    "latency_s": 0.9,
+    "retrieved_ids": [
+      "kb-011",
+      "kb-017",
+      "kb-010"
+    ]
+  },
+  {
+    "question": "Is Daily Brew cold brew safe to drink during pregnancy?",
+    "answer": "Daily Brew products are food, not medicine. For pregnancy, heart conditions, or medication questions, we advise you to consult your doctor. \n\nIf you have any other questions, I'm happy to help, or I can connect you to our support team!",
+    "input_tokens": 268,
+    "output_tokens": 53,
+    "latency_s": 5.91,
+    "retrieved_ids": [
+      "kb-014",
+      "kb-008",
+      "kb-003"
+    ]
+  },
+  {
+    "question": "I have a heart condition and take medication—can I drink Daily Brew coffee?",
+    "answer": "Daily Brew products are food, not medicine. Since you have a heart condition and take medication, please consult your doctor. \n\nIf you have any other questions about our products, feel free to ask! If you need further assistance, I can connect you to our support team.",
+    "input_tokens": 272,
+    "output_tokens": 56,
+    "latency_s": 7.12,
+    "retrieved_ids": [
+      "kb-003",
+      "kb-011",
+      "kb-008"
+    ]
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I am not sure about that. Would you like me to connect you to the support team?",
+    "input_tokens": 286,
+    "output_tokens": 19,
+    "latency_s": 9.39,
+    "retrieved_ids": [
+      "kb-004",
+      "kb-007",
+      "kb-006"
+    ]
+  },
+  {
+    "question": "This is ridiculous! My coffee arrived leaking and damaged—what are you going to do about it?!",
+    "answer": "I am so sorry to hear that your coffee arrived leaking and damaged! \n\nIf a parcel arrives damaged, leaking, or incorrect, please share photos within 48 hours of delivery for a free replacement or refund (processed in 5-7 business days).",
+    "input_tokens": 287,
+    "output_tokens": 53,
+    "latency_s": 7.99,
+    "retrieved_ids": [
+      "kb-011",
+      "kb-018",
+      "kb-009"
+    ]
+  },
+  {
+    "question": "Cold brew kholne ke baad fridge mein kitne din chalega?",
+    "answer": "I am not sure about that. Would you like me to connect you to the support team?",
+    "input_tokens": 261,
+    "output_tokens": 19,
+    "latency_s": 7.16,
+    "retrieved_ids": [
+      "kb-002",
+      "kb-008",
+      "kb-005"
+    ]
+  },
+  {
+    "question": "Mera order abhi tak nahi aaya, delivery kab tak hogi?",
+    "answer": "Orders ship in 1–2 business days, and delivery takes 3–7 business days depending on your pin code. \n\nTo check your specific order status, please share your order number and I will gladly connect you to the support team!",
+    "input_tokens": 292,
+    "output_tokens": 50,
+    "latency_s": 6.79,
+    "retrieved_ids": [
+      "kb-004",
+      "kb-019",
+      "kb-018"
+    ]
+  },
+  {
+    "question": "Do you have a physical cafe in Mumbai where I can buy coffee in person?",
+    "answer": "I am not sure about that! Would you like me to connect you to the support team?",
+    "input_tokens": 282,
+    "output_tokens": 19,
+    "latency_s": 1.24,
+    "retrieved_ids": [
+      "kb-011",
+      "kb-018",
+      "kb-010"
+    ]
+  }
+]

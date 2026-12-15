@@ -1,4 +1,4 @@
 # source: mine (added in Phase B2)
 id: kb-011
 topic: storage
-text: Whole coffee beans can be frozen for up to 3 months in an airtight, moisture-proof bag or container. Take out only what you need, let it reach room temperature before opening so condensation stays outside, and do not refreeze.
+text: You can freeze whole coffee beans for up to 3 months in an airtight, moisture-proof bag or container. Take out only what you need, let it reach room temperature before opening so condensation stays outside, and do not refreeze.

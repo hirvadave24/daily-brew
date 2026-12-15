@@ -54,6 +54,18 @@
 - **What went wrong & how it was fixed:**
   - As expected before the B6 fix, BM25 missed `kb-001` on Hinglish Q13 (`din`/`fridge`/`kholne`) and `kb-011` on Q5 (`freeze` vs `frozen`). Left unpatched in B5 to measure and fix honestly in Phase B6.
 
+## Phase B6: Measurement, failure fixes, and scoring sheet (2026-12-15)
+- **What was done:**
+  - Implemented `compare.py` with cost formula (`Rs` per 1,000 questions using `$0.30`/`$2.50` per 1M tokens and `USD_TO_INR = 92.6`), strict `usage_log.jsonl` filtering (`model == "gemini-3.5-flash-lite"`, `label` in `{"baseline", "mine"}`, `http_status == 200`), and blank scoring sheet generation (`results/scoring_sheet.md`, left unscored for manual review).
+  - Saved the BEFORE-fix snapshot (`results/results_mine_before_fix.json`, `results/scoring_sheet_before_fix.md`): `272.2` avg input, `42.7` avg output, `Rs 17.44` / 1k, `6.05s` avg latency.
+  - Applied Hinglish keyword additions (`kb-001`..`kb-005`) and `"freeze"` wording (`kb-011`), re-ran `run_mine.py`, and re-ran `compare.py`: AFTER-fix `291.1` avg input, `47.0` avg output, `Rs 18.97` / 1k, `4.72s` avg latency (vs Baseline `1470.6` avg input, `104.3` avg output, `Rs 65.01` / 1k, `3.72s` avg latency).
+- **What was decided:**
+  - Kept the user's `Good/Bad` columns completely empty in `results/scoring_sheet.md` so all quality scoring is done honestly by hand.
+  - Preserved `results/results_mine_before_fix.json` so `compare.py` prints Baseline, Mine (before fix), and Mine (after fix) side by side.
+- **What went wrong & how it was fixed:**
+  - Before the fix, Q13 (Hinglish storage) missed `kb-001` and Q5 (`freeze` vs `frozen`) missed `kb-011`. Fixed by adding Hinglish keywords to `kb-001`..`kb-005` and `"freeze"` to `kb-011`; both now rank #1 in BM25 and answer accurately. Note: Q7 still omits the "no added sugar or dairy" detail in Mine's answer—flagged for honest manual scoring.
+
+
 
 
 
