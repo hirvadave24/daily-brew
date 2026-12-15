@@ -1,0 +1,70 @@
+{
+  "slug": "arabica-coffee-beans",
+  "name": "Daily Brew 100% Arabica Coffee Beans, 250 g",
+  "tagline": "Medium Roast whole beans with balanced dark chocolate and caramel notes.",
+  "image": "assets/beans.svg",
+  "imageAlt": "Daily Brew 100% Arabica Coffee Beans 250 g pouch",
+  "price": 425,
+  "mrp": 500,
+  "currency": "Rs",
+  "packInfo": "250 g pack | Medium Roast | ~95–120 mg caffeine per 200 ml cup",
+  "benefits": [
+    {
+      "title": "100% Single-Origin Arabica",
+      "detail": "Small-batch roasted for balanced chocolate notes and a clean, bright finish."
+    },
+    {
+      "title": "Brew Your Way",
+      "detail": "Ideal for home cold brew (1:8), French press (4 min), or pour-over (92–96°C)."
+    },
+    {
+      "title": "Airtight Freshness",
+      "detail": "Packed in a resealable valve pouch; use within 4 weeks of opening for peak aroma."
+    }
+  ],
+  "ingredients": "100% roasted Arabica coffee beans. No chicory, additives, or preservatives.",
+  "howToServe": [
+    "For cold brew: steep 1 part coarse-ground coffee with 8 parts cold water for 12–16 hours, then strain.",
+    "For French press: steep 15 g coarse-ground coffee in 250 ml hot water (94°C) for 4 minutes.",
+    "Store in an airtight container away from sunlight and use within 4 weeks of opening."
+  ],
+  "faqs": [
+    {
+      "question": "How should I store the coffee beans?",
+      "answer": "Store in an airtight container away from sunlight and use within 4 weeks of opening (or freeze whole beans up to 3 months)."
+    },
+    {
+      "question": "How much caffeine is in a brewed cup?",
+      "answer": "One 200 ml cup brewed from Daily Brew roasted beans typically has about 95–120 mg of caffeine."
+    },
+    {
+      "question": "What grind should I use for cold brew?",
+      "answer": "Use a coarse grind with a 1:8 coffee-to-water ratio and steep in the fridge for 12–16 hours."
+    },
+    {
+      "question": "Can I use code BREW15 on this pack?",
+      "answer": "Yes, add another pack or cold brew to cross Rs 599 and apply BREW15 for 15% off."
+    }
+  ],
+  "reviews": {
+    "rating": 4.9,
+    "count": 114,
+    "items": [
+      {
+        "author": "Devika N.",
+        "rating": 5,
+        "comment": "Makes an incredible 1:8 cold brew batch at home and works great in my French press too."
+      },
+      {
+        "author": "Siddharth B.",
+        "rating": 5,
+        "comment": "Fresh roast aroma as soon as you open the pouch. Rich chocolatey body."
+      },
+      {
+        "author": "Karan J.",
+        "rating": 5,
+        "comment": "Consistent medium roast—never burnt or sour."
+      }
+    ]
+  }
+}

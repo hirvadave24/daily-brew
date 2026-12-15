@@ -1,0 +1,70 @@
+{
+  "slug": "cold-brew-vanilla",
+  "name": "Daily Brew Vanilla Cold Brew",
+  "tagline": "200 ml x 6 pack — creamy Madagascar vanilla notes with smooth cold-steeped Arabica.",
+  "image": "assets/vanilla.svg",
+  "imageAlt": "Daily Brew Vanilla Cold Brew 200 ml glass bottle",
+  "price": 576,
+  "mrp": 640,
+  "currency": "Rs",
+  "packInfo": "6 bottles x 200 ml | ~150 mg caffeine per bottle",
+  "benefits": [
+    {
+      "title": "Silky Vanilla Aroma",
+      "detail": "Subtle natural vanilla rounds out our chocolatey 100% Arabica cold brew."
+    },
+    {
+      "title": "Low Acid, Zero Bitterness",
+      "detail": "Cold-steeped for 12–16 hours for a naturally sweet, refreshing finish."
+    },
+    {
+      "title": "Delicious Black or Milky",
+      "detail": "Pour over ice as-is or top with chilled milk for an instant iced vanilla latte."
+    }
+  ],
+  "ingredients": "Brewed 100% Arabica coffee (filtered water, coarse-ground roasted Arabica coffee), natural vanilla flavouring.",
+  "howToServe": [
+    "Keep chilled at 2–6°C before opening.",
+    "Shake gently and pour 200 ml over ice; add milk if you prefer a creamier cup.",
+    "Refrigerate after opening and finish within 7 days."
+  ],
+  "faqs": [
+    {
+      "question": "How much caffeine is in Vanilla Cold Brew?",
+      "answer": "Each 200 ml bottle contains about 150 mg of caffeine."
+    },
+    {
+      "question": "How long does it stay fresh after opening?",
+      "answer": "Keep refrigerated at 2–6°C and finish within 7 days of opening."
+    },
+    {
+      "question": "Does it contain dairy?",
+      "answer": "No, our ready-to-drink Vanilla Cold Brew is dairy-free—add your choice of milk if desired."
+    },
+    {
+      "question": "How fast are orders delivered?",
+      "answer": "Orders ship in 1–2 business days and deliver in 3–7 business days depending on pin code."
+    }
+  ],
+  "reviews": {
+    "rating": 4.8,
+    "count": 76,
+    "items": [
+      {
+        "author": "Sanya R.",
+        "rating": 5,
+        "comment": "Smooth vanilla finish without tasting syrupy. My favourite afternoon pick-me-up."
+      },
+      {
+        "author": "Vikram P.",
+        "rating": 5,
+        "comment": "Great over ice with oat milk. Zero harsh aftertaste."
+      },
+      {
+        "author": "Ananya G.",
+        "rating": 4,
+        "comment": "Super convenient 6-pack for busy weekdays."
+      }
+    ]
+  }
+}
