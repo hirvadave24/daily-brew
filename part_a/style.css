@@ -282,6 +282,7 @@ body {
 }
 
 .product-card {
+  height: 100%;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 18px;
@@ -322,12 +323,24 @@ body {
 .card-title-link h3 {
   margin: 0 0 6px;
   font-size: 1.12rem;
+  line-height: 1.3;
+  min-height: 2.6em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .card-desc {
   margin: 0;
   color: var(--muted);
   font-size: 0.92rem;
+  line-height: 1.45;
+  min-height: 4.35em;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .price-row {
@@ -335,6 +348,7 @@ body {
   align-items: baseline;
   flex-wrap: wrap;
   gap: 8px;
+  margin-top: auto;
 }
 
 .price {
@@ -361,7 +375,6 @@ body {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-  margin-top: auto;
 }
 
 /* Detail Page */
