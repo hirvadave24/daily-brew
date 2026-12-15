@@ -1,0 +1,71 @@
+{
+  "slug": "cold-brew-hazelnut",
+  "name": "Daily Brew Hazelnut Cold Brew",
+  "tagline": "200 ml x 6 pack — silky roasted hazelnut aroma meets slow-steeped Arabica.",
+  "image": "assets/hazelnut.svg",
+  "imageAlt": "Daily Brew Hazelnut Cold Brew 200 ml glass bottle",
+  "price": 552,
+  "mrp": 690,
+  "currency": "Rs",
+  "packInfo": "6 bottles x 200 ml | ~150 mg caffeine per bottle",
+  "benefits": [
+    {
+      "title": "Natural Hazelnut Finish",
+      "detail": "Infused with toasted hazelnut notes that pair naturally with chocolatey Arabica beans."
+    },
+    {
+      "title": "Balanced & Refreshing",
+      "detail": "Steeped cold for 12–16 hours for a crisp, cafe-style cold brew straight from the bottle."
+    },
+    {
+      "title": "Great Iced or With Milk",
+      "detail": "Enjoy black over ice for a light nutty sip, or pour over chilled oat or dairy milk."
+    }
+  ],
+  "ingredients": "Brewed 100% Arabica coffee (filtered water, coarse-ground roasted Arabica coffee), natural hazelnut flavouring.",
+  "howToServe": [
+    "Refrigerate at 2–6°C and chill well before serving.",
+    "Pour over ice cubes; add a splash of milk if you prefer a creamy hazelnut iced latte.",
+    "Refrigerate after opening and finish within 7 days."
+  ],
+  "faqs": [
+    {
+      "question": "What does Hazelnut Cold Brew taste like?",
+      "answer": "It combines our smooth, low-acid Arabica cold brew with a gentle toasted hazelnut aroma."
+    },
+    {
+      "question": "How much caffeine does one bottle have?",
+      "answer": "Each 200 ml bottle contains about 150 mg of caffeine, the same as our Classic Cold Brew."
+    },
+    {
+      "question": "How long does it stay fresh after opening?",
+      "answer": "Keep the bottle refrigerated at 2–6°C and finish within 7 days of opening."
+    },
+    {
+      "question": "Can I use promo code BREW15 on this pack?",
+      "answer": "Yes, BREW15 gives 15% off orders above Rs 599 (valid once per customer, not combinable with bundle offers)."
+    }
+  ],
+  "reviews": {
+    "rating": 4.9,
+    "count": 98,
+    "items": [
+      {
+        "author": "Priya D.",
+        "rating": 5,
+        "comment": "Tastes like an iced hazelnut cafe drink without being overly sweet."
+      },
+      {
+        "author": "Kabir V.",
+        "rating": 5,
+        "comment": "My go-to afternoon coffee with a splash of cold milk."
+      },
+      {
+        "author": "Meera T.",
+        "rating": 5,
+        "comment": "Bottles arrived well packed and chilled fast. Great nutty aroma."
+      }
+    ]
+  }
+}
+

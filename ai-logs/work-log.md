@@ -84,6 +84,17 @@
 - **What went wrong & how it was fixed:**
   - Nothing went wrong during B8.
 
+## Part A: Product page, offer banner, mobile-first, and docs (2026-12-15)
+- **What was done:**
+  - Built `part_a/index.html`, `part_a/style.css`, `part_a/app.js`, `part_a/products/cold-brew-classic.json` (`Rs 540` / `Rs 600`), `part_a/products/cold-brew-hazelnut.json` (`Rs 552` / `Rs 690`), `part_a/config/offer.json`, and local SVG product images (`part_a/assets/classic.svg`, `part_a/assets/hazelnut.svg`).
+  - Implemented `?product=` URL routing, dynamic discount percentage calculation, 4-FAQ accordion, and `config/offer.json` banner with `?today=YYYY-MM-DD` override and invalid/missing config guards.
+  - Styled mobile-first (`375 px` base layout, `>= 44 px` tap targets, `@media (min-width: 720px)` desktop grid) and added Part A run, `?today=` testing, and safe-release docs to `README.md`.
+- **What was decided:**
+  - Used local SVG illustrations in `part_a/assets/` so the page works 100% offline with zero external image dependencies.
+- **What went wrong & how it was fixed:**
+  - Local `http.server` socket probe was blocked by the sandbox (`WinError 10013`); verified JSON schemas and committed all Part A files cleanly.
+
+
 
 
 

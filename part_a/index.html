@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Brew</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="offer-banner" class="offer-banner" role="region" aria-label="Current offer" hidden>
+    <div class="container offer-inner">
+      <span id="offer-text"></span>
+      <span id="offer-code" class="offer-code" hidden></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="?product=cold-brew-classic">Daily Brew</a>
+      <nav class="product-nav" aria-label="Products">
+        <a id="nav-classic" href="?product=cold-brew-classic">Classic</a>
+        <a id="nav-hazelnut" href="?product=cold-brew-hazelnut">Hazelnut</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="container">
+    <p id="status-message" class="status-message" role="status"></p>
+
+    <article id="product-view" class="product-view" hidden>
+      <section class="hero">
+        <div class="hero-media">
+          <img id="product-image" src="" alt="">
+        </div>
+        <div class="hero-info">
+          <p id="product-pack" class="pack-info"></p>
+          <h1 id="product-name"></h1>
+          <p id="product-tagline" class="tagline"></p>
+
+          <div class="price-row">
+            <span id="product-price" class="price"></span>
+            <span id="product-mrp" class="mrp"></span>
+            <span id="product-discount" class="discount-badge" hidden></span>
+          </div>
+
+          <button id="add-to-cart" class="cta-btn" type="button">Add to Bag</button>
+          <p id="cart-feedback" class="cart-feedback" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Why You Will Love It</h2>
+        <ul id="benefits-list" class="benefits-grid"></ul>
+      </section>
+
+      <section class="section two-col">
+        <div class="card">
+          <h2>Ingredients</h2>
+          <p id="product-ingredients"></p>
+        </div>
+        <div class="card">
+          <h2>How to Serve</h2>
+          <ol id="serve-list" class="serve-list"></ol>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Frequently Asked Questions</h2>
+        <div id="faq-list" class="faq-list"></div>
+      </section>
+
+      <section class="section">
+        <div class="reviews-header">
+          <h2>Customer Reviews</h2>
+          <p id="reviews-summary" class="reviews-summary"></p>
+        </div>
+        <div id="reviews-list" class="reviews-grid"></div>
+      </section>
+    </article>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

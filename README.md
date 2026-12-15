@@ -87,3 +87,37 @@ To support Dubai without duplicating the codebase, move market settings into a p
 1. Add light stemming/lemmatization or a small synonym map (plus curated Hinglish/transliteration variants) to `retrieval.py` and track retrieval recall@3 automatically.
 2. Enable and benchmark the optional zero-token order-status shortcut (`skip_order_llm=True` in `brewbuddy/assistant.py`) as a separate row in `compare.py`.
 3. Expand the eval set to 50+ questions (multi-turn follow-ups, edge-case typos, Hinglish variants) and add automated unit tests for retrieval and token accounting.
+
+---
+
+## Part A: Product Page & Offer Banner
+
+Plain HTML, CSS, and JS (`part_a/`) with mobile-first styling (designed at `375 px` width first, then `@media (min-width: 720px)`).
+
+### How to Run Part A
+
+Start a simple local HTTP server from the repo root (required so `fetch()` can load JSON files):
+
+```bash
+python -m http.server 8000 --directory part_a
+```
+
+Then open:
+- Classic Cold Brew (default): `http://localhost:8000/?product=cold-brew-classic`
+- Hazelnut Cold Brew: `http://localhost:8000/?product=cold-brew-hazelnut`
+
+### Testing the Offer Banner Dates
+
+`part_a/config/offer.json` controls the top offer banner (`start`: `2026-12-01`, `end`: `2026-12-31`). Override the current date with `?today=YYYY-MM-DD`:
+- Before start (hidden): `http://localhost:8000/?today=2026-11-30`
+- During offer (shown): `http://localhost:8000/?today=2026-12-15`
+- After end (hidden): `http://localhost:8000/?today=2027-01-01`
+
+### Releasing Safely on a Live Online Store
+
+1. **Preview / staging first:** Deploy changes to a staging or preview theme and verify both product JSONs and offer dates before touching production.
+2. **Test mobile & slow networks:** Check `375 px` viewport in browser DevTools (no horizontal scroll, `>= 44 px` tap targets) and throttle to Slow 3G to confirm JSON loading states look clean.
+3. **Gradual / off-peak rollout:** Release to a small share of traffic or during off-peak hours first.
+4. **One-step rollback:** Keep the previous theme/build tagged so you can roll back immediately if anything breaks.
+5. **Monitor after release:** Watch browser console errors, 404s on JSON/config files, and add-to-bag / checkout conversion rates.
+

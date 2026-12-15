@@ -1,0 +1,71 @@
+{
+  "slug": "cold-brew-classic",
+  "name": "Daily Brew Classic Cold Brew, 200 ml x 6 pack",
+  "tagline": "Slow-steeped 100% Arabica cold brew with zero added sugar.",
+  "image": "assets/classic.svg",
+  "imageAlt": "Daily Brew Classic Cold Brew 200 ml glass bottle",
+  "price": 540,
+  "mrp": 600,
+  "currency": "Rs",
+  "packInfo": "6 bottles x 200 ml | ~150 mg caffeine per bottle",
+  "benefits": [
+    {
+      "title": "Smooth & Low Acid",
+      "detail": "Cold-steeped for 12–16 hours to bring out natural cocoa notes without harsh bitterness."
+    },
+    {
+      "title": "Zero Added Sugar",
+      "detail": "Pure roasted 100% Arabica coffee and filtered water—nothing artificial and no dairy."
+    },
+    {
+      "title": "Ready in Seconds",
+      "detail": "Keep chilled at 2–6°C and pour straight over ice whenever you need a clean pick-me-up."
+    }
+  ],
+  "ingredients": "Brewed 100% Arabica coffee (filtered water, coarse-ground roasted Arabica coffee). No added sugar, preservatives, or dairy.",
+  "howToServe": [
+    "Chill the bottle at 2–6°C before opening.",
+    "Shake gently, pour 200 ml over a glass of ice, and enjoy black or with a splash of milk.",
+    "Once opened, keep refrigerated and finish within 7 days."
+  ],
+  "faqs": [
+    {
+      "question": "How much caffeine is in each bottle?",
+      "answer": "One 200 ml bottle of Daily Brew Classic Cold Brew contains about 150 mg of caffeine."
+    },
+    {
+      "question": "How should I store the cold brew bottles?",
+      "answer": "Keep them refrigerated at 2–6°C. Once a bottle is opened, finish it within 7 days."
+    },
+    {
+      "question": "Does Classic Black contain sugar or milk?",
+      "answer": "No. Classic Black has no added sugar and no dairy—just 100% Arabica coffee and water."
+    },
+    {
+      "question": "How fast do orders ship and deliver?",
+      "answer": "Orders ship within 1–2 business days and deliver in 3–7 business days depending on your pin code."
+    }
+  ],
+  "reviews": {
+    "rating": 4.8,
+    "count": 142,
+    "items": [
+      {
+        "author": "Aarav M.",
+        "rating": 5,
+        "comment": "Super clean taste over ice and zero bitterness. Saves me 15 minutes every morning."
+      },
+      {
+        "author": "Neha K.",
+        "rating": 5,
+        "comment": "Love that there is no added sugar. Stays fresh in my fridge all week."
+      },
+      {
+        "author": "Rohan S.",
+        "rating": 4,
+        "comment": "Strong enough to keep me focused through afternoon meetings without feeling jittery."
+      }
+    ]
+  }
+}
+
