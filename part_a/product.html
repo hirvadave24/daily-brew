@@ -117,6 +117,28 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
+  <div id="chat-widget" class="chat-widget">
+    <div id="chat-window" class="chat-window" role="dialog" aria-label="Brew Buddy chat" hidden>
+      <div class="chat-header">
+        <div>
+          <div class="chat-title">Brew Buddy ☕</div>
+          <div class="chat-subtitle">Your Daily Brew assistant</div>
+        </div>
+        <button id="chat-close" class="chat-close" type="button" aria-label="Minimize chat">−</button>
+      </div>
+      <div id="chat-messages" class="chat-messages"></div>
+      <div id="chat-typing" class="chat-typing" hidden>Brew Buddy is typing…</div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" class="chat-input" type="text" placeholder="Ask about coffee, offers, orders…" autocomplete="off" required>
+        <button id="chat-send" class="chat-send" type="submit">Send</button>
+      </form>
+    </div>
+    <button id="chat-fab" class="chat-fab" type="button" aria-label="Ask Brew Buddy" title="Ask Brew Buddy">
+      <span aria-hidden="true">☕</span>
+      <span class="chat-tooltip">Ask Brew Buddy</span>
+    </button>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>

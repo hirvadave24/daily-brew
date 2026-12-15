@@ -461,8 +461,92 @@ async function initDetailPage() {
 
 initOfferBanner();
 initBagDrawer();
+initChatWidget();
 if (document.body.dataset.page === "home") {
   initHomePage();
 } else if (document.body.dataset.page === "detail") {
   initDetailPage();
+}
+
+function initChatWidget() {
+  const CHAT_KEY = "daily_brew_chat_v1";
+  const WELCOME = "Hey! I'm Brew Buddy. How can I help you today?";
+  const fab = document.getElementById("chat-fab");
+  const win = document.getElementById("chat-window");
+  const closeBtn = document.getElementById("chat-close");
+  const messagesEl = document.getElementById("chat-messages");
+  const typingEl = document.getElementById("chat-typing");
+  const form = document.getElementById("chat-form");
+  const input = document.getElementById("chat-input");
+  const sendBtn = document.getElementById("chat-send");
+  if (!fab || !win || !messagesEl || !form) return;
+
+  const loadHistory = () => {
+    try {
+      const saved = sessionStorage.getItem(CHAT_KEY);
+      return saved ? JSON.parse(saved) : [{ role: "bot", text: WELCOME }];
+    } catch {
+      return [{ role: "bot", text: WELCOME }];
+    }
+  };
+
+  const saveHistory = (items) => {
+    sessionStorage.setItem(CHAT_KEY, JSON.stringify(items));
+  };
+
+  const renderMessages = (items) => {
+    messagesEl.innerHTML = "";
+    items.forEach((msg) => {
+      const bubble = document.createElement("div");
+      bubble.className = `chat-bubble ${msg.role}`;
+      bubble.textContent = msg.text;
+      messagesEl.appendChild(bubble);
+    });
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  };
+
+  let history = loadHistory();
+  renderMessages(history);
+
+  fab.addEventListener("click", () => {
+    win.hidden = !win.hidden;
+    if (!win.hidden) input.focus();
+  });
+  closeBtn.addEventListener("click", () => {
+    win.hidden = true;
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const question = input.value.trim();
+    if (!question) return;
+
+    history.push({ role: "user", text: question });
+    saveHistory(history);
+    renderMessages(history);
+    input.value = "";
+    sendBtn.disabled = true;
+    typingEl.hidden = false;
+
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      history.push({ role: "bot", text: data.answer });
+    } catch {
+      history.push({
+        role: "bot",
+        text: "Sorry, I couldn't reach Brew Buddy right now. Please make sure serve.py is running and try again.",
+      });
+    } finally {
+      typingEl.hidden = true;
+      sendBtn.disabled = false;
+      saveHistory(history);
+      renderMessages(history);
+    }
+  });
 }
