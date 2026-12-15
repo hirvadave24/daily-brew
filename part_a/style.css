@@ -729,8 +729,13 @@ body {
 }
 
 @media (min-width: 1024px) {
+  #collection.container {
+    max-width: 100%;
+    padding: 0 32px;
+  }
+
   .product-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .card-actions .btn {
