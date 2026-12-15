@@ -33,13 +33,17 @@ daily-brew/
 │   └── expected.md        # one-line expectations per question (frozen once approved)
 ├── brewbuddy/
 │   ├── __init__.py
-│   ├── config.py          # central model IDs, prices, exchange rate
-│   ├── llm.py             # call_llm(system, user) -> (text, tokens_in, tokens_out)
-│   ├── retrieval.py       # BM25 over kb/
-│   └── assistant.py       # cheaper retrieval-based assistant
-├── baseline.py            # company starter code (only call_llm hookup changes)
+│   ├── config.py          # central model ID, thinking level, timeout, prices, INR rate
+│   ├── llm.py             # Gemini wrapper, retry/backoff, and results/usage_log.jsonl logger
+│   ├── retrieval.py       # BM25 over kb/ with kb-003 medical safety rule
+│   ├── assistant.py       # cheaper retrieval-based assistant
+│   └── runner.py          # atomic resumable JSON helpers
+├── baseline.py            # company starter code (call_llm hookup + resumable loop)
 ├── run_mine.py            # runs assistant.py on eval/questions.txt -> results_mine.json
-├── compare.py             # computes metrics, cost table, and scoring sheet
+├── compare.py             # computes metrics, cost table, and results/scoring_sheet.md
+├── results/
+│   ├── usage_log.jsonl    # per-call token, retry, status, and attempt_latency_s log
+│   └── scoring_sheet.md   # blank Good/Bad table for manual scoring
 ├── results_baseline.json
 ├── results_mine.json
 └── part_a/                # LOCKED until user says "start Part A"
@@ -67,5 +71,5 @@ daily-brew/
 - Do not put API keys, tokens, or `.env` into git.
 - Do not start, scaffold logic for, or read ahead into `part_a/` during Part B.
 - Do not score `eval/expected.md` automatically on behalf of the user or alter `expected.md` after approval.
-- Do not use a different model for `baseline.py` and `assistant.py` in the main comparison (both must use the same Flash-class model so only retrieval is measured).
+- Do not use a different model for `baseline.py` and `assistant.py` in the main comparison (both must use `gemini-3.5-flash-lite` with `thinking_level=LOW` and `temperature=0` so only retrieval is measured).
 

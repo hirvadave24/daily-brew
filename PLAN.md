@@ -188,6 +188,11 @@ Write a short paragraph (or a config file example) on supporting Dubai without c
 
 Whenever the agent, or I, notice a wrong or sub-optimal AI output, add a line here with: what it did, how it was caught, how it was fixed. I will copy the best three into `AI_NOTES.md`. Likely areas: token counting, invented prices or model names, retrieval returning wrong entries, Hinglish matching, medical safety handling, hallucinated library functions.
 
+- **Hidden SDK retries & missing request timeout (`brewbuddy/llm.py`, B4):** Initial `genai.Client` omitted `HttpRetryOptions(attempts=1)` and a request timeout, allowing `google-genai` to retry silently up to 5 times and hang during the `gemini-3.8-flash` outage (`task-165` stalled). Caught when auditing retry counts and `HttpOptions` fields; fixed by setting `timeout=120_000` ms and `retry_options=types.HttpRetryOptions(attempts=1)` so our loop logs every retry and final-attempt latency.
+- **Unlisted transitive import (`import httpx2` in `brewbuddy/llm.py`, B4):** Imported `httpx2` directly for timeout error handling even though `httpx2` was not listed in `requirements.txt`. Caught during dependency review; fixed by checking exception type names cleanly without importing `httpx2`.
+- **BM25 stem & Hinglish retrieval misses (`kb-011` and `kb-001`, B5/B6):** Plain-English `kb-011` used `"frozen"` so Q5 (`"freeze"`) missed it, and `kb-001` used `"refrigerated"` without Hinglish keywords so Q13 (`"fridge"`, `"din"`, `"kholne"`) missed it. Caught by inspecting `retrieved_ids` in `results_mine.json`; fixed in B6 by updating `kb-011.txt` wording and adding Hinglish keywords to `kb-001`–`kb-005`.
+- **PowerShell shell syntax slips (`&&` and nested quotes, B4/B6):** Used bash `&&` and nested escaped quotes inside PowerShell `python -c` commands. Caught from PowerShell parser/SyntaxError outputs; fixed by using `;` and clean single/double quote separation.
+
 ## 6. PART A: Product page and offer banner (LOCKED until I say "start Part A")
 
 Do not read ahead and do not build any of this during Part B.

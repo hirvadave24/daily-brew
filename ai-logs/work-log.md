@@ -73,6 +73,18 @@
 - **What went wrong & how it was fixed:**
   - Nothing went wrong during B7.
 
+## Phase B8: Part B documentation and final checks (2026-12-15)
+- **What was done:**
+  - Wrote full Part B `README.md` (under-5-minute setup, results table, cost formula & pricing, retrieval explanation, before/after B6 summary, honest limitations, Dubai bonus section, and "what I'd do with another week").
+  - Updated `CLAUDE.md` to reflect `brewbuddy/runner.py`, `results/usage_log.jsonl`, `results/scoring_sheet.md`, and `gemini-3.5-flash-lite`.
+  - Logged observed AI issues/fixes in `PLAN.md` Section 5 (for the user to copy into `AI_NOTES.md`).
+  - Verified zero secrets across working tree and git history, and ran a fresh-clone install-and-run test.
+- **What was decided:**
+  - Left `Good answers (out of 15)` in `README.md` pointing to `results/scoring_sheet.md` and left `AI_NOTES.md` for the user to fill in per `PLAN.md` ("I fill this in").
+- **What went wrong & how it was fixed:**
+  - Nothing went wrong during B8.
+
+
 
 
 
