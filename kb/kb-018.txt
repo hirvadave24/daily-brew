@@ -1,0 +1,4 @@
+# source: mine (added in Phase B2)
+id: kb-018
+topic: orders
+text: Orders can be cancelled before dispatch by contacting the support team with your order number. Because coffee is a perishable food product, opened items cannot be returned. If a parcel arrives damaged, leaking, or incorrect, share photos within 48 hours of delivery for a free replacement or refund (processed in 5-7 business days).

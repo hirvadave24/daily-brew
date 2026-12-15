@@ -1,0 +1,4 @@
+# source: mine (added in Phase B2)
+id: kb-019
+topic: orders
+text: Daily Brew accepts UPI, credit and debit cards, net banking, and Cash on Delivery (COD has a Rs 40 fee on orders under Rs 499). A tracking link is sent by email and SMS after dispatch; if tracking has not updated, share your order number with the support team.

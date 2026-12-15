@@ -1,0 +1,4 @@
+# source: mine (added in Phase B2)
+id: kb-015
+topic: products
+text: Daily Brew 100% Arabica Coffee Beans are available in 250 g and 500 g packs as Whole Bean, Coarse Grind (French press and cold brew), or Medium Grind (pour-over and drip). Choose Medium Roast for balanced chocolate notes or Dark Roast for a bolder taste.

@@ -1,0 +1,4 @@
+# source: mine (added in Phase B2)
+id: kb-013
+topic: caffeine
+text: As general information, many healthy adults keep daily caffeine intake around 300-400 mg or less from all food and drinks combined, though individual sensitivity varies. Consult your doctor for personal caffeine limits or any health questions.

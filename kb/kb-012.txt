@@ -1,0 +1,4 @@
+# source: mine (added in Phase B2)
+id: kb-012
+topic: caffeine
+text: One 200 ml cup brewed from Daily Brew roasted coffee beans typically contains about 95-120 mg of caffeine, depending on the brew method, grind size, and steeping time.

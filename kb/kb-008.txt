@@ -1,0 +1,4 @@
+# source: mine (added in Phase B2)
+id: kb-008
+topic: brewing
+text: Our standard 1:8 cold brew recipe makes a ready-to-drink batch. For a stronger cold brew concentrate, mix 1 part coarse-ground coffee with 5 parts cold water for 12-16 hours, strain, and dilute 1:1 with cold water or milk over ice.

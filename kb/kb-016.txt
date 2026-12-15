@@ -1,0 +1,4 @@
+# source: mine (added in Phase B2)
+id: kb-016
+topic: products
+text: Daily Brew Freeze-Dried Instant Coffee comes in 50 g and 100 g glass jars in Classic and Hazelnut flavours, crafted from 100% Arabica beans.

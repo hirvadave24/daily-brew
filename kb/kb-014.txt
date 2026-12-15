@@ -1,0 +1,4 @@
+# source: mine (added in Phase B2)
+id: kb-014
+topic: products
+text: Daily Brew Ready-to-Drink Cold Brew is sold in 200 ml bottles (6-pack and 12-pack) in Classic Black, Hazelnut, and Vanilla flavours. Classic Black has no added sugar or dairy.

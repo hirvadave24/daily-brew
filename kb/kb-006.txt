@@ -1,0 +1,4 @@
+# source: mine (added in Phase B2)
+id: kb-006
+topic: brewing
+text: For hot pour-over or drip coffee, use 15 g of medium-fine ground Daily Brew coffee per 250 ml of hot water (92-96°C). Wet the grounds with a little water for 30 seconds, then pour the rest slowly for a total brew time of 2.5-3.5 minutes.

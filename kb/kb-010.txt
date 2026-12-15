@@ -1,0 +1,4 @@
+# source: mine (added in Phase B2)
+id: kb-010
+topic: storage
+text: Store Daily Brew instant coffee in its tightly closed jar in a cool, dry cupboard away from heat and moisture. Always use a dry spoon to prevent clumping, and finish within 3 months of opening for the best flavour.

@@ -1,0 +1,4 @@
+# source: mine (added in Phase B2)
+id: kb-007
+topic: brewing
+text: For French press, mix 15 g of coarse-ground Daily Brew coffee with 250 ml of hot water (around 94°C). Steep for 4 minutes, press the plunger down slowly, and pour right away so the coffee does not turn bitter.
