@@ -44,6 +44,17 @@
 - **What went wrong & how it was fixed:**
   - `gemini-3.8-flash` hit `504 DEADLINE_EXCEEDED` and `gemini-3.7-flash` hit `503 UNAVAILABLE` under load; `google-genai` also hid up to 5 internal SDK retries by default (`HttpRetryOptions`). Fixed by setting `HttpRetryOptions(attempts=1)` + explicit 120s timeout in `llm.py` and switching the shared model to `gemini-3.5-flash-lite` (`1.484s` on `"say hi"`, `1.469s` on full-KB Q1).
 
+## Phase B5: Retrieval-based assistant (2026-12-15)
+- **What was done:**
+  - Implemented `brewbuddy/retrieval.py` (loads `kb/`, strips `#` comments, tokenizes via lowercase letter splitting, builds a `BM25Okapi` index once, returns top 3 entries, and forces `kb-003` when medical keywords/phrases match).
+  - Implemented `brewbuddy/assistant.py` (uses identical `SYSTEM_PROMPT` wording as `baseline.py` with top-3 retrieved KB entries and `label="mine"`, plus an optional `skip_order_llm` helper off by default) and `run_mine.py` (resumable via `brewbuddy/runner.py`).
+  - Ran `run_mine.py` across all 15 questions on `gemini-3.5-flash-lite` -> `results_mine.json` (`4,083` input tokens, `640` visible + `0` thinking = `640` output tokens, `6.05s` avg latency, 1 retry on Q14, all HTTP 200) and verified resumable skip.
+- **What was decided:**
+  - Kept `results_mine.json` purely retrieval-backed (no order shortcut mixed in) and kept the plain-English KB intact during B5 so Phase B6 can measure retrieval misses (such as Hinglish Q13 and `freeze`/`frozen` Q5) cleanly before fixing them.
+- **What went wrong & how it was fixed:**
+  - As expected before the B6 fix, BM25 missed `kb-001` on Hinglish Q13 (`din`/`fridge`/`kholne`) and `kb-011` on Q5 (`freeze` vs `frozen`). Left unpatched in B5 to measure and fix honestly in Phase B6.
+
+
 
 
 
