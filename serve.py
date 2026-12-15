@@ -1,6 +1,7 @@
 """Local web server for Part A static files and Part B Brew Buddy /api/chat."""
 
 import json
+import os
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
@@ -41,12 +42,18 @@ class BrewBuddyHandler(SimpleHTTPRequestHandler):
             self._send_json(500, {"error": f"Brew Buddy is unavailable right now ({type(exc).__name__})."})
 
 
+class ReusableThreadingHTTPServer(ThreadingHTTPServer):
+    allow_reuse_address = True
+
+
 def main() -> None:
+    port = int(os.environ.get("PORT", "8001"))
     handler = partial(BrewBuddyHandler, directory="part_a")
-    server = ThreadingHTTPServer(("127.0.0.1", 8000), handler)
-    print("Serving Daily Brew at http://localhost:8000 (Ctrl+C to stop)")
+    server = ReusableThreadingHTTPServer(("127.0.0.1", port), handler)
+    print(f"Serving Daily Brew at http://127.0.0.1:{port} (Ctrl+C to stop)")
     server.serve_forever()
 
 
 if __name__ == "__main__":
     main()
+
